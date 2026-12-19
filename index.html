@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GotItAll – Know what you've got before you buy</title>
+<meta name="description" content="GotItAll is a family inventory app for clothes, shoes and everything you own. See what you already have before you buy. Coming soon for iPhone and Android.">
+<meta property="og:title" content="GotItAll – coming soon">
+<meta property="og:description" content="Know what your family already owns before you buy. Coming soon for iPhone and Android.">
+<meta name="theme-color" content="#F7F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fff'/%3E%3Crect x='14' y='12' width='20' height='20' rx='4' fill='%2312A594' transform='rotate(-14 24 22)'/%3E%3Crect x='40' y='12' width='20' height='20' rx='4' fill='%23F2735F' transform='rotate(9 50 22)'/%3E%3Crect x='66' y='12' width='20' height='20' rx='4' fill='%23F4B740' transform='rotate(-7 76 22)'/%3E%3Crect x='14' y='40' width='20' height='20' rx='4' fill='%23F2735F'/%3E%3Crect x='40' y='40' width='20' height='20' rx='4' fill='%23F4B740'/%3E%3Crect x='66' y='40' width='20' height='20' rx='4' fill='%2312A594'/%3E%3Crect x='14' y='66' width='20' height='20' rx='4' fill='%23F4B740'/%3E%3Crect x='40' y='66' width='20' height='20' rx='4' fill='%2312A594'/%3E%3Crect x='66' y='66' width='20' height='20' rx='4' fill='%23F2735F'/%3E%3Cpolyline points='70.5,76.5 74.5,80.5 81.5,71.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  /* No external fonts, scripts, cookies or trackers: nothing to declare under GDPR. */
+  :root {
+    --ink: #1C2B3A; --muted: #4A5563; --bg: #F7F5F1; --card: #FFFFFF;
+    --teal: #12A594; --teal-dark: #0B7A6D; --coral: #F2735F; --amber: #F4B740;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--teal-dark); }
+  a:hover { color: var(--ink); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 24px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 40px; height: 40px; filter: drop-shadow(0 2px 6px rgba(28,43,58,.15)); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px 0 72px; }
+  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #E3F4F1; color: var(--teal-dark); font-size: 14px; font-weight: 600; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 18px; }
+  h1 .accent { color: var(--coral); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px;
+    background: var(--ink); color: #fff; font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { background: #0F1A24; color: #fff; }
+  .note { font-size: 14px; color: var(--muted); }
+
+  .icon-big { display: flex; justify-content: center; }
+  .icon-big svg { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 18px 40px rgba(28,43,58,.18)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop { animation: settle 900ms cubic-bezier(.2,.8,.2,1) both; }
+    .drop:nth-of-type(2) { animation-delay: 80ms; } .drop:nth-of-type(3) { animation-delay: 160ms; }
+    @keyframes settle { from { transform: translateY(-14px); opacity: .0; } }
+  }
+
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 80px; }
+  .card { background: var(--card); border-radius: 18px; padding: 26px; box-shadow: 0 1px 2px rgba(28,43,58,.06); }
+  .card h2 { font-size: 18px; margin: 14px 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .dot { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
+  .dot svg { width: 22px; height: 22px; }
+
+  footer { border-top: 1px solid #E4E1DA; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+  details p { margin: 8px 0 0; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 16px; }
+    .icon-big { order: -1; }
+    .features { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="GotItAll home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="14" y="12" width="20" height="20" rx="4" fill="#12A594" transform="rotate(-14 24 22)"/><rect x="40" y="12" width="20" height="20" rx="4" fill="#F2735F" transform="rotate(9 50 22)"/><rect x="66" y="12" width="20" height="20" rx="4" fill="#F4B740" transform="rotate(-7 76 22)"/><rect x="14" y="40" width="20" height="20" rx="4" fill="#F2735F"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#F4B740"/><rect x="66" y="40" width="20" height="20" rx="4" fill="#12A594"/><rect x="14" y="66" width="20" height="20" rx="4" fill="#F4B740"/><rect x="40" y="66" width="20" height="20" rx="4" fill="#12A594"/><rect x="66" y="66" width="20" height="20" rx="4" fill="#F2735F"/><polyline points="70.5,76.5 74.5,80.5 81.5,71.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      GotItAll
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">Coming soon · iPhone &amp; Android</span>
+      <h1>Know what you've got <span class="accent">before you buy.</span></h1>
+      <p class="lead">GotItAll is a simple inventory app for your family's clothes, shoes and belongings. Snap a photo, keep everyone's sizes in one place, and check in the store whether you already own something similar.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@gotitall.app?subject=Tell%20me%20when%20GotItAll%20launches">Tell me when it launches</a>
+        <span class="note">Opens your email app, so nothing is stored on this site.</span>
+      </div>
+    </div>
+    <div class="icon-big">
+      <svg viewBox="0 0 100 100" role="img" aria-label="GotItAll app icon: colourful tiles settling into a tidy grid, the last one ticked">
+        <rect width="100" height="100" rx="22" fill="#fff"/>
+        <g class="drop"><rect x="14" y="12" width="20" height="20" rx="4" fill="#12A594" transform="rotate(-14 24 22)"/></g>
+        <g class="drop"><rect x="40" y="12" width="20" height="20" rx="4" fill="#F2735F" transform="rotate(9 50 22)"/></g>
+        <g class="drop"><rect x="66" y="12" width="20" height="20" rx="4" fill="#F4B740" transform="rotate(-7 76 22)"/></g>
+        <rect x="14" y="40" width="20" height="20" rx="4" fill="#F2735F"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#F4B740"/><rect x="66" y="40" width="20" height="20" rx="4" fill="#12A594"/>
+        <rect x="14" y="66" width="20" height="20" rx="4" fill="#F4B740"/><rect x="40" y="66" width="20" height="20" rx="4" fill="#12A594"/><rect x="66" y="66" width="20" height="20" rx="4" fill="#F2735F"/>
+        <polyline points="70.5,76.5 74.5,80.5 81.5,71.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="features" aria-label="What GotItAll does">
+    <article class="card">
+      <div class="dot" style="background:#E3F4F1"><svg viewBox="0 0 24 24" fill="none" stroke="#0B7A6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+      <h2>Add things in seconds</h2>
+      <p>Take a photo and GotItAll cuts out the background and suggests the category and colour.</p>
+    </article>
+    <article class="card">
+      <div class="dot" style="background:#FDE8E4"><svg viewBox="0 0 24 24" fill="none" stroke="#C4513F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></div>
+      <h2>Made for families</h2>
+      <p>A profile for everyone, with current sizes. Both parents see the same profiles on their own phones.</p>
+    </article>
+    <article class="card">
+      <div class="dot" style="background:#FDF3DC"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.5 12h-9z"/><path d="M9 7a3 3 0 0 1 6 0"/><polyline points="9.5,13.5 11.3,15.3 14.8,11.8"/></svg></div>
+      <h2>"Got it" while shopping</h2>
+      <p>Photograph something in a store and see similar items you already own, or what it would match.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 GotItAll</span>
+      <span style="display:flex;flex-wrap:wrap;gap:18px">
+        <a href="https://www.instagram.com/gotitall.app/" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gotitall.app" rel="noopener">TikTok</a>
+        <a href="mailto:hello@gotitall.app">hello@gotitall.app</a>
+      </span>
+    </div>
+    <details>
+      <summary>Impressum &amp; Datenschutz</summary>
+      <p><strong>Angaben gemäß § 5 DDG:</strong><br>Araju Varma Mantena<br>Müllerstraße 4<br>88045 Friedrichshafen<br>Deutschland<br>E-Mail: <a href="mailto:hello@gotitall.app">hello@gotitall.app</a></p>
+      <p><strong>Datenschutz:</strong> Diese Seite verwendet keine Cookies, kein Tracking und lädt keine Inhalte von Drittanbietern. Der Webhoster kann beim Aufruf technisch notwendige Server-Logdaten (z.&nbsp;B. IP-Adresse, Zeitpunkt) verarbeiten. Wenn Sie uns per E-Mail schreiben, verwenden wir Ihre Adresse nur, um zu antworten bzw. Sie über den Start der App zu informieren. Auskunft oder Löschung: hello@gotitall.app.</p>
+    </details>
+  </div>
+</footer>
+</body>
+</html>
