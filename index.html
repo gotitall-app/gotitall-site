@@ -7,120 +7,177 @@
 <meta name="description" content="GotItAll is a family inventory app for clothes, shoes and everything you own. See what you already have before you buy. Coming soon for iPhone and Android.">
 <meta property="og:title" content="GotItAll – coming soon">
 <meta property="og:description" content="Know what your family already owns before you buy. Coming soon for iPhone and Android.">
-<meta name="theme-color" content="#F7F5F1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fff'/%3E%3Crect x='14' y='12' width='20' height='20' rx='4' fill='%2312A594' transform='rotate(-14 24 22)'/%3E%3Crect x='40' y='12' width='20' height='20' rx='4' fill='%23F2735F' transform='rotate(9 50 22)'/%3E%3Crect x='66' y='12' width='20' height='20' rx='4' fill='%23F4B740' transform='rotate(-7 76 22)'/%3E%3Crect x='14' y='40' width='20' height='20' rx='4' fill='%23F2735F'/%3E%3Crect x='40' y='40' width='20' height='20' rx='4' fill='%23F4B740'/%3E%3Crect x='66' y='40' width='20' height='20' rx='4' fill='%2312A594'/%3E%3Crect x='14' y='66' width='20' height='20' rx='4' fill='%23F4B740'/%3E%3Crect x='40' y='66' width='20' height='20' rx='4' fill='%2312A594'/%3E%3Crect x='66' y='66' width='20' height='20' rx='4' fill='%23F2735F'/%3E%3Cpolyline points='70.5,76.5 74.5,80.5 81.5,71.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F1EAF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1026" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fff'/%3E%3Crect x='14' y='12' width='20' height='20' rx='4' fill='%2300B39F' transform='rotate(-14 24 22)'/%3E%3Crect x='40' y='12' width='20' height='20' rx='4' fill='%23FF4F3A' transform='rotate(9 50 22)'/%3E%3Crect x='66' y='12' width='20' height='20' rx='4' fill='%23FFBE0B' transform='rotate(-7 76 22)'/%3E%3Crect x='14' y='40' width='20' height='20' rx='4' fill='%23FF4F3A'/%3E%3Crect x='40' y='40' width='20' height='20' rx='4' fill='%23FFBE0B'/%3E%3Crect x='66' y='40' width='20' height='20' rx='4' fill='%2300B39F'/%3E%3Crect x='14' y='66' width='20' height='20' rx='4' fill='%23FFBE0B'/%3E%3Crect x='40' y='66' width='20' height='20' rx='4' fill='%2300B39F'/%3E%3Crect x='66' y='66' width='20' height='20' rx='4' fill='%23FF4F3A'/%3E%3Cpolyline points='70.5,76.5 74.5,80.5 81.5,71.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* No external fonts, scripts, cookies or trackers: nothing to declare under GDPR. */
+  /* No external fonts, scripts, cookies or trackers: nothing to declare under GDPR. The two fonts are in /fonts, open licence (OFL.txt). */
+  @font-face { font-family: "Sofia Sans"; src: url("fonts/sofia-sans.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Sofia Sans Extra Condensed"; src: url("fonts/sofia-sans-extra-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
   :root {
-    --ink: #1C2B3A; --muted: #4A5563; --bg: #F7F5F1; --card: #FFFFFF;
-    --teal: #12A594; --teal-dark: #0B7A6D; --coral: #F2735F; --amber: #F4B740;
+    color-scheme: light dark;
+    --thread: #2B1636; --ink: #2B1636; --muted: #5E4A68; --bg: #F1EAF5; --line: #B9A6C4; --under: rgba(30,10,40,.35);
+    --dim: rgba(29,16,38,0); --stitch: rgba(255,255,255,.8); --page-stitch: #FF4F3A;
+    --w: rgba(255,255,255,.15); --k: rgba(30,10,40,.12);
+    --head: "Sofia Sans Extra Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.55;
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Sofia Sans", "Segoe UI", sans-serif; font-size: 19px; line-height: 1.5; }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+  h1, h2, .brand, .label { font-family: var(--head); font-weight: 800; }
+  h1, h2 { line-height: .94; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(58px, 8.4vw, 104px); margin: 22px 0 20px; }
+  h2 { font-size: clamp(44px, 5.4vw, 64px); margin-bottom: 14px; }
+  p { margin: 0; max-width: 32em; text-wrap: pretty; }
+  svg { display: block; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* cloth */
+  .teal { background-color: #00B39F; } .tomato { background-color: #FF5C48; } .sun { background-color: #FFBE0B; } .sky { background-color: #8FBDEB; }
+  .twill { background-image: repeating-linear-gradient(118deg, var(--w) 0 1.5px, transparent 1.5px 5px); }
+  .stripe { background-image: repeating-linear-gradient(0deg, var(--w) 0 6px, transparent 6px 17px); }
+  .check { background-image: repeating-linear-gradient(0deg, var(--w) 0 9px, transparent 9px 24px), repeating-linear-gradient(90deg, var(--w) 0 9px, transparent 9px 24px); }
+  .dots { background-image: radial-gradient(circle, var(--w) 0 2.6px, transparent 3px); background-size: 15px 15px; }
+  .rib { background-image: repeating-linear-gradient(90deg, var(--k) 0 1.5px, transparent 1.5px 7px); }
+  .pin { background-image: repeating-linear-gradient(90deg, var(--w) 0 1.5px, transparent 1.5px 13px); }
+  .cloth { position: relative; border-radius: 9px; box-shadow: inset 0 0 0 600px var(--dim), inset 0 -3px 0 rgba(30,10,40,.22), 0 2px 0 var(--under); }
+  .cloth::before { content: ""; position: absolute; inset: 6px; border: 2px dashed var(--stitch); border-radius: 5px; }
+  .run { fill: none; stroke: var(--thread); stroke-width: 2.6; stroke-dasharray: 5 4.5; stroke-linejoin: round; stroke-linecap: round; }
+  .fine { fill: none; stroke: var(--thread); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* sewn-on label */
+  .label { position: relative; display: inline-block; padding: 8px 24px 6px; background: #FFF; color: #2B1636; border-radius: 2px; box-shadow: 0 1.5px 0 var(--under); font-size: 26px; line-height: 1; }
+  .label::before, .label::after { content: ""; position: absolute; top: 5px; bottom: 5px; border-left: 2px dashed #FF4F3A; }
+  .label::before { left: 8px; } .label::after { right: 8px; }
+
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; line-height: 1; text-decoration: none; }
+  .brand svg { width: 44px; height: 44px; }
+  header { padding-top: 22px; padding-bottom: 22px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 28px; padding-bottom: 84px; }
+  .lead { font-size: 21px; margin-bottom: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 28px; border-radius: 7px; background: #00B39F; color: #2B1636; font-size: 21px; font-weight: 800; text-decoration: none; outline: 2px dashed rgba(255,255,255,.85); outline-offset: -7px; box-shadow: inset 0 -3px 0 rgba(30,10,40,.22), 0 3px 0 var(--under); }
+  .btn:hover { background: #19C4B0; }
+  .btn:active { transform: translateY(2px); box-shadow: inset 0 -3px 0 rgba(30,10,40,.22), 0 1px 0 var(--under); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .note { margin-top: 14px; font-size: 16px; color: var(--muted); }
+
+  .quilt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; width: 100%; max-width: 480px; margin-left: auto; }
+  .sq { aspect-ratio: 1; display: grid; place-items: center; }
+  .sq svg { width: 66%; height: auto; }
+  .sq:nth-child(1) { transform: translateY(-10px) rotate(-5deg); } .sq:nth-child(2) { transform: translateY(-16px) rotate(3.5deg); } .sq:nth-child(3) { transform: translateY(-9px) rotate(-2.5deg); }
+  .tick-edge { fill: none; stroke: var(--thread); stroke-width: 19; stroke-linecap: round; stroke-linejoin: round; }
+  .tick { fill: none; stroke: #FFF; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+
+  .got { box-shadow: inset 0 0 0 1200px var(--dim); position: relative; padding: 76px 0; }
+  .got::before, .got::after { content: ""; position: absolute; left: 0; right: 0; border-top: 3px dashed var(--stitch); }
+  .got::before { top: 10px; } .got::after { bottom: 10px; }
+  .got .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+  .got p { font-size: 22px; font-weight: 600; }
+  .label.big { font-size: clamp(92px, 12vw, 148px); padding: 20px 42px 10px; margin: 0 0 30px; transform: rotate(-3deg); }
+  .label.big::before { left: 14px; top: 9px; bottom: 9px; } .label.big::after { right: 14px; top: 9px; bottom: 9px; }
+  .pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 9px; overflow: hidden; box-shadow: 0 3px 0 var(--under); }
+  .half { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 18px; padding: 30px 16px 26px; --thread: #2B1636; }
+  .half svg { width: min(74%, 210px); height: auto; }
+  .half .label { white-space: nowrap; padding-left: 20px; padding-right: 20px; }
+  .shop { background: repeating-linear-gradient(0deg, rgba(30,10,40,.1) 0 1px, transparent 1px 3px), #FFF; }
+  .seam { position: absolute; top: 0; left: 50%; height: 100%; width: 30px; margin-left: -15px; }
+  .seam path { stroke: #2B1636; stroke-width: 3.4; stroke-linecap: round; }
+
+  .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 84px; }
+  .feature p { font-size: 21px; }
+  .flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding-bottom: 92px; }
+  .photo { min-height: 330px; display: grid; place-items: center; overflow: hidden; }
+  .photo > svg:first-child { width: 230px; height: auto; margin-bottom: 34px; --thread: #2B1636; }
+  .thread { position: absolute; left: 0; top: 50%; width: 100%; height: 200px; margin-top: -122px; }
+  .thread { overflow: visible; } .wave { fill: none; stroke: #FF4F3A; stroke-width: 5; stroke-linecap: round; }
+  .needle { stroke: #2B1636; stroke-width: 7; stroke-linecap: round; }
+  .tags { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; gap: 12px; }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 12px 22px; }
+  .face { width: 108px; height: 108px; border-radius: 50%; border: 6px solid #FFF; overflow: hidden; background: #FFE3C7; }
+  .person .label { font-size: 30px; }
+
+  footer { position: relative; padding: 34px 0 44px; font-size: 17px; }
+  footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 3px dashed var(--line); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; }
+  footer .row a { display: inline-block; padding: 6px 0; }
+  details { margin-top: 14px; color: var(--muted); }
+  summary { cursor: pointer; color: var(--ink); font-weight: 700; padding: 8px 0; }
+  details p { margin: 8px 0 0; max-width: 44em; }
+
+  @media (max-width: 820px) {
+    .hero, .got .wrap, .feature { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .hero { padding-top: 22px; padding-bottom: 64px; }
+    .quilt { max-width: 420px; margin: 14px auto 0; }
+    .got { padding: 58px 0; } .feature { padding-top: 60px; } .flip { padding-bottom: 68px; }
+    .flip > :first-child { order: 0; }
+    .feature:not(.flip) .photo { order: 2; }
   }
-  a { color: var(--teal-dark); }
-  a:hover { color: var(--ink); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-
-  header { padding: 24px 0; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
-  .brand svg { width: 40px; height: 40px; filter: drop-shadow(0 2px 6px rgba(28,43,58,.15)); }
-
-  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px 0 72px; }
-  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #E3F4F1; color: var(--teal-dark); font-size: 14px; font-weight: 600; }
-  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 18px; }
-  h1 .accent { color: var(--coral); }
-  .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn {
-    display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px;
-    background: var(--ink); color: #fff; font-weight: 600; text-decoration: none;
+  @media (max-width: 380px) { .half .label { font-size: 22px; padding-left: 16px; padding-right: 16px; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #F6EFF9; --muted: #BFAECA; --bg: #1D1026; --line: #6D5779; --under: rgba(0,0,0,.5); --dim: rgba(29,16,38,.46); --stitch: rgba(255,255,255,.45); }
+    .label { background: #2E1D3A; color: #F6EFF9; }
+    .label::before, .label::after { border-color: #FF8A78; }
+    .half { --thread: #F6EFF9; } .home { box-shadow: inset 0 0 0 600px var(--dim); } .shop { background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px), #6B5A76; }
+    .seam path { stroke: #F6EFF9; }
+    .face { border-color: #2E1D3A; }
+    .needle { stroke: #FFF; }
   }
-  .btn:hover { background: #0F1A24; color: #fff; }
-  .note { font-size: 14px; color: var(--muted); }
-
-  .icon-big { display: flex; justify-content: center; }
-  .icon-big svg { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 18px 40px rgba(28,43,58,.18)); }
   @media (prefers-reduced-motion: no-preference) {
-    .drop { animation: settle 900ms cubic-bezier(.2,.8,.2,1) both; }
-    .drop:nth-of-type(2) { animation-delay: 80ms; } .drop:nth-of-type(3) { animation-delay: 160ms; }
-    @keyframes settle { from { transform: translateY(-14px); opacity: .0; } }
-  }
-
-  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 80px; }
-  .card { background: var(--card); border-radius: 18px; padding: 26px; box-shadow: 0 1px 2px rgba(28,43,58,.06); }
-  .card h2 { font-size: 18px; margin: 14px 0 6px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .dot { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
-  .dot svg { width: 22px; height: 22px; }
-
-  footer { border-top: 1px solid #E4E1DA; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
-  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  details { margin-top: 16px; }
-  summary { cursor: pointer; color: var(--ink); font-weight: 600; }
-  details p { margin: 8px 0 0; }
-
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 16px; }
-    .icon-big { order: -1; }
-    .features { grid-template-columns: minmax(0, 1fr); }
+    .sq:nth-child(-n+3) { animation: fall 520ms cubic-bezier(.3,.9,.4,1) both; }
+    .sq:nth-child(2) { animation-delay: 90ms; } .sq:nth-child(3) { animation-delay: 180ms; }
+    @keyframes fall { from { transform: translateY(-90px) rotate(0); opacity: 0; } }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="GotItAll home">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="14" y="12" width="20" height="20" rx="4" fill="#12A594" transform="rotate(-14 24 22)"/><rect x="40" y="12" width="20" height="20" rx="4" fill="#F2735F" transform="rotate(9 50 22)"/><rect x="66" y="12" width="20" height="20" rx="4" fill="#F4B740" transform="rotate(-7 76 22)"/><rect x="14" y="40" width="20" height="20" rx="4" fill="#F2735F"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#F4B740"/><rect x="66" y="40" width="20" height="20" rx="4" fill="#12A594"/><rect x="14" y="66" width="20" height="20" rx="4" fill="#F4B740"/><rect x="40" y="66" width="20" height="20" rx="4" fill="#12A594"/><rect x="66" y="66" width="20" height="20" rx="4" fill="#F2735F"/><polyline points="70.5,76.5 74.5,80.5 81.5,71.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      GotItAll
-    </a>
-  </div>
+<header class="wrap">
+  <a class="brand" href="/" aria-label="GotItAll home"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 100 100" style="display: block; flex: none"><rect width="100" height="100" rx="22" fill="#fff"/><rect x="14" y="12" width="20" height="20" rx="4" fill="#00B39F" transform="rotate(-14 24 22)"/><rect x="40" y="12" width="20" height="20" rx="4" fill="#FF4F3A" transform="rotate(9 50 22)"/><rect x="66" y="12" width="20" height="20" rx="4" fill="#FFBE0B" transform="rotate(-7 76 22)"/><rect x="14" y="40" width="20" height="20" rx="4" fill="#FF4F3A"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#FFBE0B"/><rect x="66" y="40" width="20" height="20" rx="4" fill="#00B39F"/><rect x="14" y="66" width="20" height="20" rx="4" fill="#FFBE0B"/><rect x="40" y="66" width="20" height="20" rx="4" fill="#00B39F"/><rect x="66" y="66" width="20" height="20" rx="4" fill="#FF4F3A"/><path d="M70.5 76.5L74.5 80.5L81.5 71.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>GotItAll</a>
 </header>
 
-<main class="wrap">
-  <section class="hero">
+<main>
+  <section class="hero wrap">
     <div>
-      <span class="pill">Coming soon · iPhone &amp; Android</span>
-      <h1>Know what you've got <span class="accent">before you buy.</span></h1>
-      <p class="lead">GotItAll is a simple inventory app for your family's clothes, shoes and belongings. Snap a photo, keep everyone's sizes in one place, and check in the store whether you already own something similar.</p>
-      <div class="cta">
-        <a class="btn" href="mailto:hello@gotitall.app?subject=Tell%20me%20when%20GotItAll%20launches">Tell me when it launches</a>
-        <span class="note">Opens your email app, so nothing is stored on this site.</span>
-      </div>
+      <span class="label lead-label">Coming soon · iPhone &amp; Android</span>
+      <h1>Know what you’ve got before you buy.</h1>
+      <p class="lead">GotItAll is a simple inventory app for your family’s clothes, shoes and belongings. Snap a photo, keep everyone’s sizes in one place, and check in the store whether you already own something similar.</p>
+      <a class="btn" href="mailto:hello@gotitall.app?subject=Tell%20me%20when%20GotItAll%20launches">Tell me when it launches</a>
+      <p class="note">Opens your email app, so nothing is stored on this site.</p>
     </div>
-    <div class="icon-big">
-      <svg viewBox="0 0 100 100" role="img" aria-label="GotItAll app icon: colourful tiles settling into a tidy grid, the last one ticked">
-        <rect width="100" height="100" rx="22" fill="#fff"/>
-        <g class="drop"><rect x="14" y="12" width="20" height="20" rx="4" fill="#12A594" transform="rotate(-14 24 22)"/></g>
-        <g class="drop"><rect x="40" y="12" width="20" height="20" rx="4" fill="#F2735F" transform="rotate(9 50 22)"/></g>
-        <g class="drop"><rect x="66" y="12" width="20" height="20" rx="4" fill="#F4B740" transform="rotate(-7 76 22)"/></g>
-        <rect x="14" y="40" width="20" height="20" rx="4" fill="#F2735F"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#F4B740"/><rect x="66" y="40" width="20" height="20" rx="4" fill="#12A594"/>
-        <rect x="14" y="66" width="20" height="20" rx="4" fill="#F4B740"/><rect x="40" y="66" width="20" height="20" rx="4" fill="#12A594"/><rect x="66" y="66" width="20" height="20" rx="4" fill="#F2735F"/>
-        <polyline points="70.5,76.5 74.5,80.5 81.5,71.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <div class="quilt" role="img" aria-label="Nine cloth squares sewn into a tidy grid, each with a piece of clothing, the last one ticked"><div class="cloth sq teal stripe"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z"/><path class="fine" d="M36 14L50 34L41 40L30 18M64 14L50 34L59 40L70 18M50 34V88M31 66L43 63M62 63L70 66M82 74L92 71M18 74L8 71"/></svg></div><div class="cloth sq tomato dots"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 9Q50 32 64 9Q64 24 70 30Q62 38 61 46Q74 66 84 86Q67 95 50 89Q33 95 16 86Q26 66 39 46Q38 38 30 30Q36 24 36 9Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M36 9Q50 32 64 9Q64 24 70 30Q62 38 61 46Q74 66 84 86Q67 95 50 89Q33 95 16 86Q26 66 39 46Q38 38 30 30Q36 24 36 9Z"/><path class="fine" d="M39 46H61M39 50H62M45 57L38 84M55 57L62 84"/></svg></div><div class="cloth sq sun check"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M29 10H71Q78 48 80 90L58 91L50 42L42 91L20 90Q22 48 29 10Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M29 10H71Q78 48 80 90L58 91L50 42L42 91L20 90Q22 48 29 10Z"/><path class="fine" d="M28 18H72M50 18V42M38 18Q37 28 27 29M62 18Q63 28 73 29M50 36Q56 34 55 18M21 84L43 85M57 85L79 84"/></svg></div><div class="cloth sq tomato twill"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M9 36Q18 42 28 30L40 28Q50 48 72 52Q92 55 93 70L95 74Q95 79 90 79H11Q6 79 6 74L8 70Q5 52 9 36Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M9 36Q18 42 28 30L40 28Q50 48 72 52Q92 55 93 70L95 74Q95 79 90 79H11Q6 79 6 74L8 70Q5 52 9 36Z"/><path class="fine" d="M8 70H93M38 39L47 33M44 46L53 40M52 51L60 45M74 53Q70 61 74 69M10 52Q30 66 48 54"/></svg></div><div class="cloth sq sun rib"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M33 40C33 6 67 6 67 40H80L88 82Q88 89 81 89H19Q12 89 12 82L20 40ZM39 40H61C61 14 39 14 39 40Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M33 40C33 6 67 6 67 40H80L88 82Q88 89 81 89H19Q12 89 12 82L20 40ZM39 40H61C61 14 39 14 39 40Z"/><path class="fine" d="M19 44Q50 78 81 44M46 61a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></svg></div><div class="cloth sq teal pin"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 16Q50 30 64 16L82 24L95 45L80 54L74 45Q73 66 75 86Q50 89 25 86Q27 66 26 45L20 54L5 45L18 24Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M36 16Q50 30 64 16L82 24L95 45L80 54L74 45Q73 66 75 86Q50 89 25 86Q27 66 26 45L20 54L5 45L18 24Z"/><path class="fine" d="M32 18Q50 36 68 18M29 81H71M83 48L91 43M17 48L9 43"/></svg></div><div class="cloth sq sun stripe"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M15 48C14 14 66 8 69 43Q90 42 95 53Q76 53 62 52Q38 47 15 48ZM21 77a12 12 0 1 0 24 0a12 12 0 1 0-24 0M55 77a12 12 0 1 0 24 0a12 12 0 1 0-24 0" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M15 48C14 14 66 8 69 43Q90 42 95 53Q76 53 62 52Q38 47 15 48ZM21 77a12 12 0 1 0 24 0a12 12 0 1 0-24 0M55 77a12 12 0 1 0 24 0a12 12 0 1 0-24 0"/><path class="fine" d="M41 19Q30 30 31 47M41 19Q54 28 55 50M45 75Q50 70 55 75M21 75L12 70M79 75L88 70"/></svg></div><div class="cloth sq teal check"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M16 48H84L93 58H81L79 90H21L19 58H7ZM20 34a15 15 0 1 0 30 0a15 15 0 1 0-30 0M56 18L79 23L74 48H50Z" fill="#FFFFFF" fill-rule="evenodd"/><path class="run" d="M16 48H84L93 58H81L79 90H21L19 58H7ZM20 34a15 15 0 1 0 30 0a15 15 0 1 0-30 0M56 18L79 23L74 48H50Z"/><path class="fine" d="M19 58H81M42 72H58M21 30Q36 38 49 28M60 23L55 47"/></svg></div><div class="cloth sq tomato twill"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="tick-edge" d="M22 54L42 73L79 30"/><path class="tick" d="M22 54L42 73L79 30"/></svg></div></div>
+  </section>
+
+  <section class="got tomato twill">
+    <div class="wrap">
+      <div>
+        <h2 class="label big">Got it!</h2>
+        <p>Photograph something in a store and see similar items you already own, or what it would match.</p>
+      </div>
+      <div class="pair" role="img" aria-label="A jacket in the shop sewn next to the same jacket at home">
+        <div class="half shop"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z" fill="#8FBDEB" fill-rule="evenodd"/><path class="run" d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z"/><path class="fine" d="M36 14L50 34L41 40L30 18M64 14L50 34L59 40L70 18M50 34V88M31 66L43 63M62 63L70 66M82 74L92 71M18 74L8 71"/></svg><span class="label ">In the shop</span></div>
+        <div class="half home sun check"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z" fill="#8FBDEB" fill-rule="evenodd"/><path class="run" d="M36 14H64L80 22Q90 48 94 78L81 81L74 48L75 88H25L26 48L19 81L6 78Q10 48 20 22Z"/><path class="fine" d="M36 14L50 34L41 40L30 18M64 14L50 34L59 40L70 18M50 34V88M31 66L43 63M62 63L70 66M82 74L92 71M18 74L8 71"/></svg><span class="label ">At home</span></div><svg class="seam" viewBox="0 0 26 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M3 3L23 12M23 3L3 12M3 23L23 32M23 23L3 32M3 43L23 52M23 43L3 52M3 63L23 72M23 63L3 72M3 83L23 92M23 83L3 92M3 103L23 112M23 103L3 112M3 123L23 132M23 123L3 132M3 143L23 152M23 143L3 152M3 163L23 172M23 163L3 172M3 183L23 192M23 183L3 192M3 203L23 212M23 203L3 212M3 223L23 232M23 223L3 232M3 243L23 252M23 243L3 252"/></svg>
+      </div>
     </div>
   </section>
 
-  <section class="features" aria-label="What GotItAll does">
-    <article class="card">
-      <div class="dot" style="background:#E3F4F1"><svg viewBox="0 0 24 24" fill="none" stroke="#0B7A6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+  <section class="feature wrap">
+    <div class="cloth photo sky twill" aria-hidden="true"><svg viewBox="-4 -4 110 110" aria-hidden="true"><path d="M36 16Q50 30 64 16L82 24L95 45L80 54L74 45Q73 66 75 86Q50 89 25 86Q27 66 26 45L20 54L5 45L18 24Z" fill="#FFBE0B" fill-rule="evenodd"/><path class="run" d="M36 16Q50 30 64 16L82 24L95 45L80 54L74 45Q73 66 75 86Q50 89 25 86Q27 66 26 45L20 54L5 45L18 24Z"/><path class="fine" d="M32 18Q50 36 68 18M29 81H71M83 48L91 43M17 48L9 43"/></svg><svg class="thread" viewBox="0 0 400 200" aria-hidden="true"><path class="wave" d="M-460 110C-410 110 -400 50 -360 50S-310 150 -270 150S-220 60 -180 60S-130 150 -90 150S-40 55 0 55S45 105 60 105S95 60 120 60S155 150 190 150S235 50 270 50S305 104 345 104"/><path class="needle" d="M343 104L398 100"/></svg><span class="tags"><span class="label ">Tops</span><span class="label ">Yellow</span></span></div>
+    <div>
       <h2>Add things in seconds</h2>
       <p>Take a photo and GotItAll cuts out the background and suggests the category and colour.</p>
-    </article>
-    <article class="card">
-      <div class="dot" style="background:#FDE8E4"><svg viewBox="0 0 24 24" fill="none" stroke="#C4513F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8 0 5 2.2 5 5"/></svg></div>
+    </div>
+  </section>
+
+  <section class="feature flip wrap">
+    <div>
       <h2>Made for families</h2>
       <p>A profile for everyone, with current sizes. Both parents see the same profiles on their own phones.</p>
-    </article>
-    <article class="card">
-      <div class="dot" style="background:#FDF3DC"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.5 12h-9z"/><path d="M9 7a3 3 0 0 1 6 0"/><polyline points="9.5,13.5 11.3,15.3 14.8,11.8"/></svg></div>
-      <h2>"Got it" while shopping</h2>
-      <p>Photograph something in a store and see similar items you already own, or what it would match.</p>
-    </article>
+    </div>
+    <div class="people" aria-hidden="true"><div class="cloth person teal stripe"><span class="face"><svg aria-hidden="true" width="96" height="96" viewBox="4 4 92 92" style="display: block; flex: none"><g transform="translate(50 49) scale(1.1 0.97)"><path fill="#2C1A15" d="M-21 -4C-36 -10 -40 8 -33 24C-26 24 -22 12 -21 -4Z"/><path fill="#2C1A15" d="M21 -4C36 -10 40 8 33 24C26 24 22 12 21 -4Z"/></g><path fill="#FFBE0B" d="M26 102C26 82 35.6 76 50 76C64.4 76 74 82 74 102Z"/><rect x="42.5" y="64" width="15" height="18.5" rx="7.5" fill="#DFA374"/><g transform="translate(50 49) scale(1.1 0.97)"><circle cx="-20" cy="4" r="4.4" fill="#F2C096"/><circle cx="-20" cy="4" r="2" fill="#DFA374"/><circle cx="20" cy="4" r="4.4" fill="#F2C096"/><circle cx="20" cy="4" r="2" fill="#DFA374"/><ellipse rx="20" ry="22" fill="#F2C096"/></g><g transform="translate(50 49)"><circle cx="-12.5" cy="11" r="4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="-8" cy="4" rx="2.5" ry="3" fill="#150A07"/><circle cx="-7.2" cy="2.8" r="1.2" fill="#fff"/><path d="M-11 -2Q-8 -3.8 -5 -2" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.5" cy="11" r="4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="8" cy="4" rx="2.5" ry="3" fill="#150A07"/><circle cx="8.8" cy="2.8" r="1.2" fill="#fff"/><path d="M5 -2Q8 -3.8 11 -2" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><path d="M-1.6 8Q0 9.6 1.6 8" fill="none" stroke="#DFA374" stroke-width="1.5" stroke-linecap="round"/><path fill="#9C3B34" d="M-5.5 12Q0 13.4 5.5 12Q4.4 18 0 18Q-4.4 18-5.5 12Z"/><path fill="#fff" d="M-4.8 12.3Q0 13.5 4.8 12.3Q0 15.6-4.8 12.3Z"/></g><g transform="translate(50 49) scale(1.1 0.97)"><path fill="#2C1A15" d="M-21 1C-25-18-15-28 0-28C15-28 25-18 21 1C18-6 10-10 0-18C-10-10-18-6-21 1Z"/><path d="M-15-17Q-11-23-4-24.2" fill="none" stroke="#6B4A3D" stroke-width="1.8" stroke-linecap="round"/><circle cx="-22.5" cy="-2" r="3" fill="#FF4F3A"/><circle cx="22.5" cy="-2" r="3" fill="#FF4F3A"/></g></svg></span><span class="label ">Mia</span></div><div class="cloth person sun check"><span class="face"><svg aria-hidden="true" width="96" height="96" viewBox="4 4 92 92" style="display: block; flex: none"><g transform="translate(50 49) scale(1.1 0.97)"></g><path fill="#FFBE0B" d="M26 102C26 82 35.6 76 50 76C64.4 76 74 82 74 102Z"/><rect x="42.5" y="64" width="15" height="18.5" rx="7.5" fill="#DFA374"/><g transform="translate(50 49) scale(1.1 0.97)"><circle cx="-20" cy="4" r="4.4" fill="#F2C096"/><circle cx="-20" cy="4" r="2" fill="#DFA374"/><circle cx="20" cy="4" r="4.4" fill="#F2C096"/><circle cx="20" cy="4" r="2" fill="#DFA374"/><ellipse rx="20" ry="22" fill="#F2C096"/></g><g transform="translate(50 49)"><circle cx="-12.5" cy="11" r="4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="-8" cy="4" rx="2.5" ry="3" fill="#150A07"/><circle cx="-7.2" cy="2.8" r="1.2" fill="#fff"/><path d="M-11 -2Q-8 -3.8 -5 -2" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.5" cy="11" r="4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="8" cy="4" rx="2.5" ry="3" fill="#150A07"/><circle cx="8.8" cy="2.8" r="1.2" fill="#fff"/><path d="M5 -2Q8 -3.8 11 -2" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><path d="M-1.6 8Q0 9.6 1.6 8" fill="none" stroke="#DFA374" stroke-width="1.5" stroke-linecap="round"/><path fill="#9C3B34" d="M-5.5 12Q0 13.4 5.5 12Q4.4 18 0 18Q-4.4 18-5.5 12Z"/><path fill="#fff" d="M-4.8 12.3Q0 13.5 4.8 12.3Q0 15.6-4.8 12.3Z"/></g><g transform="translate(50 49) scale(1.1 0.97)"><circle cx="-20" cy="-6" r="5.5" fill="#2C1A15"/><circle cx="-20" cy="-14" r="6.5" fill="#2C1A15"/><circle cx="-14" cy="-21" r="7.5" fill="#2C1A15"/><circle cx="-5" cy="-25" r="8" fill="#2C1A15"/><circle cx="5" cy="-25" r="8" fill="#2C1A15"/><circle cx="14" cy="-21" r="7.5" fill="#2C1A15"/><circle cx="20" cy="-14" r="6.5" fill="#2C1A15"/><circle cx="20" cy="-6" r="5.5" fill="#2C1A15"/><circle cx="-10" cy="-15" r="6" fill="#2C1A15"/><circle cx="0" cy="-17" r="6.5" fill="#2C1A15"/><circle cx="10" cy="-15" r="6" fill="#2C1A15"/></g></svg></span><span class="label ">Leo</span></div><div class="cloth person tomato dots"><span class="face"><svg aria-hidden="true" width="96" height="96" viewBox="4 4 92 92" style="display: block; flex: none"><g transform="translate(50 49) scale(0.98 1.06)"><path fill="#2C1A15" d="M0-28C18-28 26-16 26 0C26 14 31 24 28 38Q0 44-28 38C-31 24-26 14-26 0C-26-16-18-28 0-28"/></g><path fill="#00B39F" d="M19 102C19 82 31.400000000000002 76 50 76C68.6 76 81 82 81 102Z"/><rect x="42.5" y="64" width="15" height="18.5" rx="7.5" fill="#DFA374"/><g transform="translate(50 49) scale(0.98 1.06)"><ellipse rx="20" ry="22" fill="#F2C096"/></g><g transform="translate(50 49)"><circle cx="-12.5" cy="9" r="3.4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="-8" cy="2" rx="2" ry="2.4" fill="#150A07"/><circle cx="-7.2" cy="0.8" r="1.2" fill="#fff"/><path d="M-11 -4Q-8 -5.8 -5 -4" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.5" cy="9" r="3.4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="8" cy="2" rx="2" ry="2.4" fill="#150A07"/><circle cx="8.8" cy="0.8" r="1.2" fill="#fff"/><path d="M5 -4Q8 -5.8 11 -4" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><path d="M-1.6 8Q0 9.6 1.6 8" fill="none" stroke="#DFA374" stroke-width="1.5" stroke-linecap="round"/><path fill="#9C3B34" d="M-5.5 12Q0 13.4 5.5 12Q4.4 18 0 18Q-4.4 18-5.5 12Z"/><path fill="#fff" d="M-4.8 12.3Q0 13.5 4.8 12.3Q0 15.6-4.8 12.3Z"/></g><g transform="translate(50 49) scale(0.98 1.06)"><path fill="#2C1A15" d="M-21 1C-25-18-15-28 0-28C15-28 25-18 21 1C18-6 10-10 0-18C-10-10-18-6-21 1Z"/><path d="M-15-17Q-11-23-4-24.2" fill="none" stroke="#6B4A3D" stroke-width="1.8" stroke-linecap="round"/></g></svg></span><span class="label ">Anna</span></div><div class="cloth person sky twill"><span class="face"><svg aria-hidden="true" width="96" height="96" viewBox="4 4 92 92" style="display: block; flex: none"><g transform="translate(50 49) scale(1.02 1.03)"><circle cy="-31" r="11" fill="#A3A19F"/></g><path fill="#FF4F3A" d="M21 102C21 82 32.6 76 50 76C67.4 76 79 82 79 102Z"/><rect x="42.5" y="64" width="15" height="18.5" rx="7.5" fill="#DFA374"/><g transform="translate(50 49) scale(1.02 1.03)"><circle cx="-20" cy="4" r="4.4" fill="#F2C096"/><circle cx="-20" cy="4" r="2" fill="#DFA374"/><circle cx="20" cy="4" r="4.4" fill="#F2C096"/><circle cx="20" cy="4" r="2" fill="#DFA374"/><ellipse rx="20" ry="22" fill="#F2C096"/></g><g transform="translate(50 49)"><circle cx="-12.5" cy="9" r="3.4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="-8" cy="2" rx="2" ry="2.4" fill="#150A07"/><circle cx="-7.2" cy="0.8" r="1.2" fill="#fff"/><path d="M-11 -4Q-8 -5.8 -5 -4" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><circle cx="-8" cy="2" r="6" fill="none" stroke="#150A07" stroke-width="1.2"/><circle cx="12.5" cy="9" r="3.4" fill="#EE7F62" fill-opacity=".35"/><ellipse cx="8" cy="2" rx="2" ry="2.4" fill="#150A07"/><circle cx="8.8" cy="0.8" r="1.2" fill="#fff"/><path d="M5 -4Q8 -5.8 11 -4" fill="none" stroke="#150A07" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="2" r="6" fill="none" stroke="#150A07" stroke-width="1.2"/><path d="M-2 2H2" stroke="#150A07" stroke-width="1.2"/><path d="M-1.6 8Q0 9.6 1.6 8" fill="none" stroke="#DFA374" stroke-width="1.5" stroke-linecap="round"/><path fill="#9C3B34" d="M-5.5 12Q0 13.4 5.5 12Q4.4 18 0 18Q-4.4 18-5.5 12Z"/><path fill="#fff" d="M-4.8 12.3Q0 13.5 4.8 12.3Q0 15.6-4.8 12.3Z"/></g><g transform="translate(50 49) scale(1.02 1.03)"><path fill="#A3A19F" d="M-21 1C-25-18-15-28 0-28C15-28 25-18 21 1C19-8 12-14 0-15C-12-14-19-8-21 1Z"/><path d="M-15-17Q-11-23-4-24.2" fill="none" stroke="#CFCDCA" stroke-width="1.8" stroke-linecap="round"/></g></svg></span><span class="label ">Rosa</span></div></div>
   </section>
 </main>
 
